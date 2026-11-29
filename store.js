@@ -127,37 +127,12 @@ function buildDays(d, n) {
   return days;
 }
 
-/** Budget limit chosen in the planner (per person or total), 0 = no upper limit */
-function budgetLimit() {
-  const b = BUDGETS[S.budget];
-  if (b.hi === -1) return parseInt(S.amount || '0', 10) || 0;
-  return b.hi;
-}
-
-/** Everything the trip screens need, computed from the planner choices.
- *  If the estimate goes over the user's budget, the plan adapts:
- *  cheaper stays first, then a shorter trip (never below 2 days). */
+/** Everything the trip screens need, computed from the planner choices. */
 function TRIP() {
-  const id = tripDestId(); const d = DEST[id]; const t = travellers();
-  const n0 = tripDays(); let n = n0;
-  let mult = STAYS[S.stay][1]; let stayL = STAYS[S.stay][0];
-  const limit = budgetLimit();
-  const costOf = (m, days) => { const pp = r100(d.cost * m * days); return S.basis === 0 ? pp : pp * t; };
-  const changes = [];
-  if (limit && costOf(mult, n) > limit) {
-    const tiers = [[0.8, 'Budget hotels'], [0.62, 'Homestays & guesthouses'], [0.45, 'Hostels & dorms']].filter((x) => x[0] < mult);
-    let fitted = false;
-    for (const [m, l] of tiers) { if (costOf(m, n) <= limit) { mult = m; stayL = l; fitted = true; break; } }
-    if (!fitted) {
-      if (tiers.length) { mult = tiers[tiers.length - 1][0]; stayL = tiers[tiers.length - 1][1]; }
-      while (n > 2 && costOf(mult, n) > limit) n--;
-    }
-    if (stayL !== STAYS[S.stay][0]) changes.push('Stay: ' + stayL + ' instead of ' + STAYS[S.stay][0]);
-    if (n < n0) changes.push('Trip shortened from ' + n0 + ' to ' + n + ' days');
-    changes.push('Buses, shared cabs and free sights wherever possible');
-  }
-  const pp = r100(d.cost * mult * n); const total = pp * t;
-  const cmp = S.basis === 0 ? pp : total; const fit = !limit || cmp <= limit;
+  const id = tripDestId(); const d = DEST[id]; const n = tripDays(); const t = travellers();
+  const pp = r100(d.cost * STAYS[S.stay][1] * n); const total = pp * t;
+  let hi = BUDGETS[S.budget].hi; if (hi === -1) hi = parseInt(S.amount || '0', 10) || 0;
+  const cmp = S.basis === 0 ? pp : total; const fit = !hi || cmp <= hi;
   const dated = !S.flexible && !!S.start;
   const start = S.start;
   const dayDate = (i) => (dated ? fmtDay(addDays(start, i)) : 'Flexible date');
@@ -170,14 +145,13 @@ function TRIP() {
   const days = base.map((day, i) => (S.edits[id + ':' + n + ':' + i] ? Object.assign({}, day, { items: S.edits[id + ':' + n + ':' + i] }) : day));
   const amt = parseInt(S.amount || '0', 10);
   return {
-    id, d, n, n0, t, pp, total, fit, over: cmp - limit, limit, changes, dayDate, dateRange, days, surprise: S.mode === 1,
-    limitL: limit ? inr(limit) + (S.basis === 0 ? ' per person' : ' for the whole trip') : '',
+    id, d, n, t, pp, total, fit, over: cmp - hi, dayDate, dateRange, days, surprise: S.mode === 1,
     title: 'Your Perfect ' + d.name + ' Escape',
     durLabel: n + (n === 1 ? ' Day' : ' Days') + ' / ' + (n - 1) + (n - 1 === 1 ? ' Night' : ' Nights'),
     travLabel: t + (t === 1 ? ' traveller' : ' travellers'),
     whoL: WHO[S.who].label,
     styleL: S.interests.slice(0, 2).map((i) => INTERESTS[i].label).join(', ') || 'Open to anything',
-    stayL,
+    stayL: STAYS[S.stay][0],
     budgetL: (S.budget === 5 ? (amt ? inr(amt) : 'Custom amount') : BUDGETS[S.budget].label) + (S.basis === 0 ? ' per person' : ' total trip'),
     durChoice: S.durIdx === 4 ? S.customDays + ' days' : DURS[S.durIdx].label,
     intsL: S.interests.map((i) => INTERESTS[i].label).join(', ') || 'None selected',

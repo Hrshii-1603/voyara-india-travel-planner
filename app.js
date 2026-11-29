@@ -100,7 +100,7 @@ const ACT = {
     try { if (navigator.share) { await navigator.share({ title: T.title, text: T.title + ' — planned with VOYARA', url: location.href.split('#')[0] }); return; } } catch (e) { return; }
     toast('Trip link copied to share');
   },
-  finalise: () => { set({ tripSaved: true }, { render: false }); go('#/trip-saved'); },
+  finalise: () => { set({ tripSaved: true, savedTab: 'trips' }, { render: false }); go('#/trip-saved'); },
   reminder: () => { set({ reminder: !S.reminder }); toast(S.reminder ? 'Trip reminder turned on' : 'Trip reminder turned off'); },
   // customise
   cday: (i) => set({ dayIdx: +i }, { render: parseRoute().name === 'customise' }),
@@ -122,7 +122,7 @@ const ACT = {
   regenerate: () => { set({ edits: {} }, { render: false }); go('#/generating'); },
   updateTrip: () => { go('#/trip'); setTimeout(() => toast('Your trip has been updated'), 300); },
   // saved / settings
-  savedTab: (t) => go(t === 'trips' ? '#/saved/trips' : '#/saved'),
+  savedTab: (t) => set({ savedTab: t }),
   notify: (i) => { const n = S.notify.slice(); n[+i] = !n[+i]; set({ notify: n }); toast(n[+i] ? 'Notification turned on' : 'Notification turned off'); },
 };
 

@@ -205,20 +205,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--sage); outline-
   transition: transform .65s cubic-bezier(.2,.7,.2,1), opacity .45s, font-size .45s, color .45s; }
 .wheel-photo { transition: opacity .7s ease; }
 
-/* ---------- Full-screen flex layouts (splash, AI generating) ---------- */
-.splash-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 58px 20px 36px; }
-.gen-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 24px 28px; overflow-y: auto; }
-.gen-orb { position: relative; width: 260px; height: 260px; margin: 8px auto 4px; flex: none; }
-.gen-h { font-size: 30px; }
-.gen-steps { margin: 26px auto 0; max-width: 300px; display: flex; flex-direction: column; gap: 14px; }
-@media (max-height: 760px) {
-  .gen-orb { width: 260px; height: 260px; transform: scale(.66); margin: -36px auto -40px; }
-  .gen-h { font-size: 26px; }
-  .gen-steps { margin-top: 18px; gap: 10px; }
-  .splash-wrap { padding-top: 40px; padding-bottom: 24px; }
-}
-@media (max-height: 720px) { .ob-float { display: none; } }
-
 /* =========================================================
    Animations
    Entrance animations only play when a screen opens (.anim);

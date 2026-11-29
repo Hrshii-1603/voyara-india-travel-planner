@@ -24,9 +24,9 @@ SCREENS.splash = () => {
     <div aria-hidden="true" style="position:absolute;inset:-60px -40px;display:flex;gap:12px;transform:rotate(-8deg) scale(1.08)">${cols}</div>
     <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse 85% 48% at 50% 44%, rgba(20,32,28,.78) 0%, rgba(20,32,28,.45) 60%, rgba(20,32,28,.2) 100%)"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,32,28,.55) 0%, rgba(20,32,28,0) 22%, rgba(20,32,28,0) 55%, rgba(20,32,28,.92) 82%)"></div>
-    <div class="splash-wrap"><div style="display:flex;justify-content:center;flex:none">
+    <div style="position:absolute;left:0;right:0;top:0;padding-top:58px;display:flex;justify-content:center">
       <span class="vy-fade" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:15px;background:rgba(247,245,240,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ivory);font-size:12px;font-weight:600;animation-delay:1.4s">${ic('sparkle', 14)}AI travel planner for India</span></div>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ivory);padding:12px 4px">
+    <div style="position:absolute;left:0;right:0;top:27%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ivory);padding:0 24px">
       <div style="position:relative;width:104px;height:104px">
         <span class="vy-ring" style="position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(217,201,174,.6)"></span>
         <span class="vy-ring-2" style="position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(156,196,190,.6)"></span>
@@ -34,14 +34,14 @@ SCREENS.splash = () => {
       <div class="serif" style="margin-top:22px;font-size:50px;letter-spacing:.2em;padding-left:.2em;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.35)">${letters}</div>
       <div class="vy-fade" style="width:56px;height:1px;background:var(--sand);margin-top:18px;animation-delay:1.3s"></div>
       <p class="vy-in" style="margin:14px 0 0;font-size:16px;color:var(--sand);animation-delay:1.4s">Your journey. Your budget. Your way.</p></div>
-    <div class="vy-rise" style="flex:none;animation-delay:1.7s">
+    <div class="vy-rise" style="position:absolute;left:20px;right:20px;bottom:40px;animation-delay:1.7s">
       <div style="display:flex;justify-content:center;gap:16px;margin-bottom:20px;color:rgba(247,245,240,.85);font-size:12px">
         <span style="display:flex;align-items:center;gap:5px">${ic('compass', 14)}Discover India</span><span style="display:flex;align-items:center;gap:5px">${ic('sparkle', 14)}Plan with AI</span><span style="display:flex;align-items:center;gap:5px">${ic('wallet', 14)}Fit your budget</span></div>
       <a class="press" href="#/onboarding/0" style="position:relative;overflow:hidden;height:60px;border-radius:30px;background:var(--ivory);color:var(--forest);display:flex;align-items:center;padding:0 8px 0 26px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.35)">
         <span class="vy-shine" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0))"></span>
         <span style="position:relative;flex:1">Get Started</span>
         <span class="vy-nudge" style="position:relative;width:46px;height:46px;border-radius:23px;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center">${ic('arrowR', 20)}</span></a>
-      <p style="margin:16px 0 0;text-align:center;font-size:14px;color:rgba(247,245,240,.8)">Already have an account? <a href="#/login" style="color:var(--ivory);font-weight:600;text-underline-offset:3px">Log in</a></p></div></div>` };
+      <p style="margin:16px 0 0;text-align:center;font-size:14px;color:rgba(247,245,240,.8)">Already have an account? <a href="#/login" style="color:var(--ivory);font-weight:600;text-underline-offset:3px">Log in</a></p></div>` };
 };
 
 /* ---------------- Onboarding (3 slides) ---------------- */
@@ -50,20 +50,20 @@ SCREENS.onboarding = (p) => {
   const glass = 'background:rgba(247,245,240,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 20px 40px rgba(20,32,28,.18)';
   const slides = [
     { key: 'ob1', h: 'Discover India, Your Way.', d: 'Explore beautiful destinations, hidden gems and unforgettable experiences across India.',
-      o: `<div class="vy-float ob-float" style="position:absolute;top:150px;right:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--forest)">${ic('pin', 16)}Himachal Pradesh</div>
-          <div class="vy-float-2 ob-float" style="position:absolute;top:216px;left:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px">${ic('sun', 16)}12 states · 100+ places</div>` },
+      o: `<div class="vy-float" style="position:absolute;top:150px;right:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--forest)">${ic('pin', 16)}Himachal Pradesh</div>
+          <div class="vy-float-2" style="position:absolute;top:216px;left:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px">${ic('sun', 16)}12 states · 100+ places</div>` },
     { key: 'ob2', h: 'Your Trips, Planned by AI.', d: 'Tell us your preferences and let AI create a personalised travel itinerary just for you.',
-      o: `<div class="vy-float ob-float" style="position:absolute;top:130px;left:22px;right:54px;${glass};padding:16px">
+      o: `<div class="vy-float" style="position:absolute;top:130px;left:22px;right:54px;${glass};padding:16px">
             <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--sage)">${ic('sparkle', 15)}AI itinerary · Rishikesh</div>
             <div style="font-size:16px;font-weight:600;margin-top:8px">Day 01 — Arrival &amp; River Walks</div>
             ${[['11:00', 'Hotel check-in'], ['04:00', 'Ram Jhula walk'], ['06:00', 'Ganga aarti, Triveni Ghat']].map(([t, x]) => `<div style="display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px"><span class="muted" style="width:52px;font-size:12px">${t}</span>${x}</div>`).join('')}</div>
-          <div class="vy-float-2 ob-float" style="position:absolute;top:300px;right:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--forest)">${ic('check', 16, 2.2)}Planned in seconds</div>` },
+          <div class="vy-float-2" style="position:absolute;top:300px;right:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--forest)">${ic('check', 16, 2.2)}Planned in seconds</div>` },
     { key: 'ob3', h: 'Every Journey Fits Your Budget.', d: 'Plan smarter with estimated trip costs, personalised experiences and flexible budgets.',
-      o: `<div class="vy-float ob-float" style="position:absolute;top:120px;left:22px;right:70px;${glass};padding:16px">
+      o: `<div class="vy-float" style="position:absolute;top:120px;left:22px;right:70px;${glass};padding:16px">
             <div class="muted small">Estimated trip cost · 2 travellers</div>
             <div style="font-size:26px;font-weight:700;margin-top:4px">₹15,200</div>
             ${[['Stay', 100, 'var(--forest)'], ['Transport', 67, 'var(--sage)'], ['Food', 41, 'var(--sand)']].map(([l, w, c], i) => `<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px" class="muted"><span style="width:74px">${l}</span><span style="flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden"><span class="vy-grow" style="display:block;height:100%;width:${w}%;background:${c};border-radius:3px;${delay(i, .4, .12)}"></span></span></div>`).join('')}</div>
-          <div class="vy-float-2 ob-float" style="position:absolute;top:300px;right:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--forest)">${ic('wallet', 16)}Fits your budget</div>` },
+          <div class="vy-float-2" style="position:absolute;top:300px;right:22px;${glass};padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--forest)">${ic('wallet', 16)}Fits your budget</div>` },
   ];
   const s = slides[n];
   const dots = [0, 1, 2].map((i) => `<a href="#/onboarding/${i}" aria-label="Slide ${i + 1}" style="display:block;width:${i === n ? 28 : 8}px;height:8px;border-radius:4px;background:${i === n ? 'var(--ivory)' : 'rgba(247,245,240,.45)'};transition:width .3s"></a>`).join('');

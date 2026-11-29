@@ -190,22 +190,20 @@ SCREENS.generating = () => {
   const T = TRIP();
   return { dark: true, html: `
     <div class="vy-ken" style="position:absolute;inset:0">${destPhoto(T.id, { eager: true })}</div>
-    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,32,28,.62) 0%, rgba(20,32,28,.8) 45%, rgba(20,32,28,.95) 100%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)"></div>
-    <div class="gen-wrap">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex:none">
-        <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:rgba(247,245,240,.14);color:var(--ivory);font-size:12px;font-weight:600">${ic('sparkle', 14)}VOYARA AI</span>
-        <a href="#/plan/5" style="height:30px;padding:0 12px;border-radius:15px;background:rgba(247,245,240,.14);color:var(--ivory);font-size:12px;font-weight:600;display:flex;align-items:center;text-decoration:none">Cancel</a></div>
-      <div class="gen-orb">
-        <span class="vy-glow" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle, rgba(156,196,190,.55) 0%, rgba(217,201,174,.25) 42%, rgba(0,0,0,0) 70%)"></span>
-        <span class="vy-ring" style="position:absolute;inset:50px;border-radius:50%;border:1.5px solid rgba(247,245,240,.5)"></span>
-        <span class="vy-ring-2" style="position:absolute;inset:50px;border-radius:50%;border:1.5px solid rgba(156,196,190,.6)"></span>
-        <div style="position:absolute;left:55px;top:55px">${orb(150)}</div></div>
-      <div style="flex:none">
-        <div id="gen-title"><h1 class="serif vy-in gen-h" style="margin:0;color:var(--ivory);text-align:center;line-height:1.15;font-weight:400">Creating Your Perfect Getaway...</h1>
-          <p class="vy-in" style="margin:10px 0 0;font-size:14px;line-height:1.5;color:#D5DFD8;text-align:center;${delay(1)}">We're finding the best experiences and building your personalised travel plan.</p></div>
-        <div id="gen-steps" class="gen-steps">${genStepsHTML(0)}</div></div>
-      <div style="flex:1;min-height:16px"></div>
-      <a id="gen-btn" class="btn press" href="#/trip" style="flex:none;height:54px;border-radius:16px;background:rgba(247,245,240,.14);color:var(--ivory)">Skip and view trip${ic('arrowR', 18)}</a></div>`,
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,32,28,.62) 0%, rgba(20,32,28,.78) 45%, rgba(20,32,28,.94) 100%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)"></div>
+    <div style="position:absolute;top:56px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center">
+      <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:rgba(247,245,240,.14);color:var(--ivory);font-size:12px;font-weight:600">${ic('sparkle', 14)}VOYARA AI</span>
+      <a href="#/plan/5" style="height:30px;padding:0 12px;border-radius:15px;background:rgba(247,245,240,.14);color:var(--ivory);font-size:12px;font-weight:600;display:flex;align-items:center;text-decoration:none">Cancel</a></div>
+    <div style="position:absolute;left:50%;top:13%;width:260px;height:260px;margin-left:-130px">
+      <span class="vy-glow" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle, rgba(156,196,190,.55) 0%, rgba(217,201,174,.25) 42%, rgba(0,0,0,0) 70%)"></span>
+      <span class="vy-ring" style="position:absolute;inset:50px;border-radius:50%;border:1.5px solid rgba(247,245,240,.5)"></span>
+      <span class="vy-ring-2" style="position:absolute;inset:50px;border-radius:50%;border:1.5px solid rgba(156,196,190,.6)"></span>
+      <div style="position:absolute;left:55px;top:55px">${orb(150)}</div></div>
+    <div style="position:absolute;left:28px;right:28px;top:48%">
+      <div id="gen-title"><h1 class="serif vy-in" style="margin:0;font-size:30px;color:var(--ivory);text-align:center;line-height:1.15;font-weight:400">Creating Your Perfect Getaway...</h1>
+        <p class="vy-in" style="margin:10px 0 0;font-size:14px;line-height:1.5;color:#D5DFD8;text-align:center;${delay(1)}">We're finding the best experiences and building your personalised travel plan.</p></div>
+      <div id="gen-steps" style="margin:28px auto 0;max-width:300px;display:flex;flex-direction:column;gap:14px">${genStepsHTML(0)}</div></div>
+    <div style="position:absolute;left:20px;right:20px;bottom:30px"><a id="gen-btn" class="btn press" href="#/trip" style="height:54px;border-radius:16px;background:rgba(247,245,240,.14);color:var(--ivory)">Skip and view trip${ic('arrowR', 18)}</a></div>`,
     mount() {
       let g = 0;
       timers.push(setInterval(() => {
@@ -214,8 +212,8 @@ SCREENS.generating = () => {
         el.innerHTML = genStepsHTML(g);
         if (g >= 5) {
           clearTimers();
-          document.getElementById('gen-title').innerHTML = `<div class="vy-pop" style="text-align:center"><h1 class="serif gen-h" style="margin:0;color:var(--ivory);line-height:1.15;font-weight:400">Your trip is ready</h1>
-            <p style="margin:10px 0 0;font-size:14px;color:#D5DFD8">${T.d.name} · ${T.n} ${T.n === 1 ? 'day' : 'days'} · ${T.travLabel}${T.limit ? ' · within ' + inr(T.limit) : ''}</p></div>`;
+          document.getElementById('gen-title').innerHTML = `<div class="vy-pop" style="text-align:center"><h1 class="serif" style="margin:0;font-size:32px;color:var(--ivory);line-height:1.15;font-weight:400">Your trip is ready</h1>
+            <p style="margin:10px 0 0;font-size:14px;color:#D5DFD8">${T.d.name} · ${T.n} ${T.n === 1 ? 'day' : 'days'} · ${T.travLabel}</p></div>`;
           const b = document.getElementById('gen-btn'); b.style.background = 'var(--ivory)'; b.style.color = 'var(--forest)'; b.innerHTML = 'View my trip' + ic('arrowR', 18);
           timers.push(setTimeout(() => { if (location.hash === '#/generating') location.replace('#/trip'); }, 700));
         }
@@ -258,16 +256,10 @@ SCREENS.trip = () => {
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:16px">
           <span><span style="display:block;font-size:26px;font-weight:700">${inr(base)}</span><span class="muted" style="display:block;font-size:12px;margin-top:2px">${pp ? 'per person · ' + T.n + ' days' : 'for ' + T.travLabel + ' · ' + T.n + ' days'}</span></span>
           <span style="display:inline-flex;gap:5px;align-items:center;height:28px;padding:0 10px;border-radius:14px;background:${T.fit ? 'var(--soft)' : '#F6E4DA'};color:${T.fit ? 'var(--forest)' : '#8A4B3C'};font-size:12px;font-weight:600;white-space:nowrap">${ic(T.fit ? 'check' : 'info', 13, 2.2)}${T.fit ? 'Fits your budget' : 'About ' + inr(T.over) + ' over budget'}</span></div>
-        <div class="muted" style="font-size:13px;margin-top:6px">${pp ? 'Total group estimate: ' + inr(T.total) : 'Per-person estimate: ' + inr(T.pp)}${T.limit ? ' · Budget ' + inr(T.limit) + (S.basis === 0 ? ' pp' : ' total') : ''}</div>
+        <div class="muted" style="font-size:13px;margin-top:6px">${pp ? 'Total group estimate: ' + inr(T.total) : 'Per-person estimate: ' + inr(T.pp)}</div>
         <div style="height:1px;background:var(--border);margin:14px 0 2px"></div>
         ${split.map(([l, w, c], i) => `<div style="display:flex;align-items:center;gap:12px;margin-top:12px"><span style="width:104px;font-size:13px">${l}</span><span style="flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden"><span class="vy-grow" style="display:block;height:100%;width:${Math.round(w / 0.39 * 100)}%;border-radius:4px;background:${c};${delay(i, .3, .1)}"></span></span><span style="width:62px;text-align:right;font-size:13px;font-weight:600">${inr(r100(base * w))}</span></div>`).join('')}
         <p class="muted" style="margin:14px 0 0;display:flex;gap:8px;font-size:11px;line-height:1.5"><span style="flex:none">${ic('info', 14)}</span>Illustrative estimate, not a confirmed booking price. Actual costs vary by season, availability and your choices.</p></div>
-      ${T.changes.length ? `<div class="vy-in" style="margin-top:14px;padding:16px;border-radius:20px;background:${T.fit ? 'var(--soft)' : '#F6E4DA'};border:1px solid ${T.fit ? 'var(--mist)' : '#EBCFC2'}">
-        <div style="display:flex;gap:10px;align-items:center"><span style="width:34px;height:34px;border-radius:11px;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;flex:none">${ic('sparkle', 17)}</span>
-          <span><span style="display:block;font-size:14px;font-weight:600">${T.fit ? 'AI adjusted your plan to fit your budget' : 'This is the most budget-friendly version'}</span><span class="muted" style="display:block;font-size:12px;margin-top:2px">Your budget: ${T.limitL}</span></span></div>
-        ${T.changes.map((c) => `<div style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;line-height:1.45">${ic('check', 15, 2.2)}<span>${c}</span></div>`).join('')}
-        ${T.fit ? '' : `<p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#8A4B3C">Even with the cheapest options this trip is about ${inr(T.over)} over. Try a closer destination or increase your budget.</p>
-          <a class="btn btn-white" href="#/plan/3" style="margin-top:12px;height:44px">Change budget</a>`}</div>` : ''}
       <h2 class="h-section" style="margin-top:30px">Your Day-by-Day Plan</h2>
       <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">${days}</div>
       <p class="muted" style="margin:10px 0 0;font-size:11px">Sample suggestions, adapted to season, availability, distance and your preferences.</p>
@@ -276,7 +268,7 @@ SCREENS.trip = () => {
       <div class="spacer-bar"></div></div></div>
     <div class="bar" style="left:16px;right:16px;bottom:20px;height:72px;border-radius:26px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(38,61,53,.18);display:flex;align-items:center;gap:8px;padding:0 10px">
       <a class="press" href="#/customise" aria-label="Customise trip" style="width:56px;height:52px;border-radius:16px;background:var(--soft);color:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:600;gap:1px;text-decoration:none">${ic('edit', 19)}Edit</a>
-      <button class="btn btn-primary" style="flex:1;min-width:0;padding:0 12px;border-radius:16px;white-space:nowrap;font-size:14px;box-shadow:0 8px 18px rgba(38,61,53,.28)" data-act="finalise">${ic('check', 18, 2.4)}Finalise &amp; Save Trip</button>
+      <button class="btn btn-primary" style="flex:1;border-radius:16px;box-shadow:0 8px 18px rgba(38,61,53,.28)" data-act="finalise">${ic('check', 18, 2.4)}Finalise &amp; Save Trip</button>
       <button class="press" data-act="share" style="width:56px;height:52px;border-radius:16px;border:0;background:var(--soft);color:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:600;gap:1px">${ic('share', 19)}Share</button></div>` };
 };
 
@@ -361,12 +353,11 @@ SCREENS['trip-saved'] = () => {
 
 /* ---------------- Saved ---------------- */
 SCREENS.saved = (p) => {
-  // The tab comes from the address: #/saved = destinations, #/saved/trips = trips
-  const tabD = p !== 'trips';
+  if (p === 'trips' && S.savedTab !== 'trips') { S.savedTab = 'trips'; save(); }
+  const tabD = S.savedTab !== 'trips';
   const head = `<div style="padding:56px 20px 0"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">Saved</span><a class="icon-btn press" href="#/search" aria-label="Search">${ic('search', 20)}</a></div>
     <h1 class="serif vy-in" style="margin:10px 0 0;font-size:30px;font-weight:400">Your Saved Collection</h1>
-    <div class="seg" role="tablist" style="margin-top:18px"><button role="tab" aria-selected="${tabD}" class="${tabD ? 'on' : ''}" data-act="savedTab" data-arg="dest">Destinations · ${S.saved.length}</button><button role="tab" aria-selected="${!tabD}" class="${!tabD ? 'on' : ''}" data-act="savedTab" data-arg="trips">Trips · ${S.tripSaved ? 1 : 0}</button></div>
-    <p class="muted" style="margin:10px 2px 0;font-size:12px">${tabD ? 'Places you tapped the heart on — open one to plan a trip there.' : 'Day-by-day trips the AI planned and you saved.'}</p></div>`;
+    <div class="seg" style="margin-top:18px"><button class="${tabD ? 'on' : ''}" data-act="savedTab" data-arg="dest">Destinations · ${S.saved.length}</button><button class="${!tabD ? 'on' : ''}" data-act="savedTab" data-arg="trips">Trips · ${S.tripSaved ? 1 : 0}</button></div></div>`;
   const empty = (title, text, href, cta) => `<div class="vy-in" style="margin:18px 20px 0;padding:28px 20px;border-radius:22px;border:1px dashed var(--sage);text-align:center">
       <span style="width:56px;height:56px;border-radius:28px;background:var(--soft);color:var(--forest);display:inline-flex;align-items:center;justify-content:center">${ic('heart', 24)}</span>
       <div class="serif" style="font-size:22px;margin-top:12px">${title}</div><p class="muted" style="margin:6px 0 16px;font-size:13px;line-height:1.5">${text}</p>
@@ -398,7 +389,7 @@ SCREENS.saved = (p) => {
 /* ---------------- Profile & settings ---------------- */
 function listGroup(title, rows) {
   return `<div style="margin:22px 20px 0"><div class="muted" style="font-size:13px;font-weight:600;margin:0 4px 8px">${title}</div><div class="card" style="border-radius:18px;overflow:hidden">${rows.map(([i, l, v, href, act], k) => {
-    const inner = `<span style="width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--forest);display:flex;align-items:center;justify-content:center;flex:none">${ic(i, 17)}</span><span style="flex:1;min-width:0;font-size:14px;font-weight:500;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l}</span><span class="muted" style="font-size:12px;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${v}</span><span class="muted">${ic('chevR', 16)}</span>`;
+    const inner = `<span style="width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--forest);display:flex;align-items:center;justify-content:center;flex:none">${ic(i, 17)}</span><span style="flex:1;font-size:14px;font-weight:500;text-align:left">${l}</span><span class="muted" style="font-size:12px">${v}</span><span class="muted">${ic('chevR', 16)}</span>`;
     const st = `display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;width:100%;${k ? 'border-top:1px solid var(--border);' : ''}text-decoration:none;color:var(--charcoal)`;
     return href ? `<a href="${href}" style="${st}">${inner}</a>` : `<button data-act="toast" data-arg="${act}" style="${st};border-left:0;border-right:0;border-bottom:0;${k ? '' : 'border-top:0;'}background:none">${inner}</button>`;
   }).join('')}</div></div>`;
@@ -408,8 +399,8 @@ SCREENS.profile = () => ({ html: `<div class="scroll">
   <div class="vy-in" style="margin:18px 20px 0;padding:18px;border-radius:22px;background:var(--forest);color:var(--ivory);display:flex;align-items:center;gap:14px;position:relative;overflow:hidden">
     <svg aria-hidden="true" width="180" height="180" viewBox="0 0 180 180" style="position:absolute;right:-50px;top:-60px"><circle class="vy-dash" cx="90" cy="90" r="80" stroke="#648B76" fill="none" stroke-dasharray="2 7"/></svg>
     <span class="serif" style="width:64px;height:64px;border-radius:32px;background:var(--sand);color:var(--forest);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">AS</span>
-    <span style="position:relative;flex:1;min-width:0"><span style="display:block;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aarav Sharma</span><span style="display:block;font-size:13px;color:var(--mist);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">aarav.sharma@email.com</span>
-      <a class="press" href="#/settings" style="margin-top:10px;height:32px;padding:0 14px;border-radius:16px;background:var(--ivory);color:var(--forest);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap">${ic('edit', 14)}Edit Profile</a></span></div>
+    <span style="flex:1"><span style="display:block;font-size:18px;font-weight:600">Aarav Sharma</span><span style="display:block;font-size:13px;color:var(--mist);margin-top:2px">aarav.sharma@email.com</span></span>
+    <a href="#/settings" style="position:relative;height:36px;padding:0 14px;border-radius:18px;background:rgba(247,245,240,.14);color:var(--ivory);font-size:13px;font-weight:600;display:flex;align-items:center;text-decoration:none">Edit Profile</a></div>
   ${listGroup('My Travel Preferences', [['mountain', 'Preferred travel style', esc(S.interests.slice(0, 2).map((i) => INTERESTS[i].label).join(', ') || 'Not set'), '#/plan/4'], ['wallet', 'Budget preferences', BUDGETS[S.budget].label, '#/plan/3'], ['heart', 'Favourite destinations', S.saved.length + ' saved', '#/saved'], ['bed', 'Stay preferences', STAYS[S.stay][0], '#/plan/4']])}
   ${listGroup('My Trips', [['plane', 'Upcoming Trips', S.tripSaved ? '1' : '0', '#/saved/trips'], ['route', 'Previous Trips', '', null, 'Your completed trips will appear here']])}
   ${listGroup('Account & Settings', [['bell', 'Notifications', '', '#/settings'], ['globe', 'Language', 'English', null, 'More languages coming soon'], ['shield', 'Privacy', '', '#/settings'], ['file', 'Terms & Conditions', '', '#/settings'], ['help', 'Help & Support', '', '#/settings'], ['info', 'About VOYARA', 'v1.0', null, 'VOYARA · AI travel planner for India']])}
